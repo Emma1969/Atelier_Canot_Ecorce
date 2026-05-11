@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artisanat d'écorce de bouleau — Guide pédagogique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:        #1B6B5A;
+    --teal-dark:   #124a3e;
+    --teal-mid:    #A8D5C8;
+    --teal-light:  #E8F5F1;
+    --brown:       #6B3A1F;
+    --brown-light: #F5EDE8;
+    --amber:       #7A4F00;
+    --amber-light: #FFF8E1;
+    --gray:        #444;
+    --gray-light:  #f7f5f2;
+    --border:      #d6cfc8;
+    --ink:         #1a1a1a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: #faf8f5;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--teal-dark);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  .header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 56px;
+  }
+  .header-leaf { font-size: 1.4rem; }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--teal-mid);
+    font-weight: 400;
+    letter-spacing: .02em;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(168,213,200,.15);
+    border: 1px solid rgba(168,213,200,.3);
+    color: var(--teal-mid);
+    font-size: .75rem;
+    padding: .2em .8em;
+    border-radius: 999px;
+    font-family: 'Source Serif 4', serif;
+    white-space: nowrap;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, var(--teal-dark) 0%, #2d8c74 55%, var(--teal) 100%);
+    color: white;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-leaf {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 1.5rem;
+    animation: sway 4s ease-in-out infinite;
+  }
+  @keyframes sway {
+    0%,100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(3deg); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: .75rem;
+    letter-spacing: -.01em;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    opacity: .85;
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    padding: .3em 1em;
+    border-radius: 999px;
+    font-size: .85rem;
+    letter-spacing: .03em;
+  }
+  .hero-tag.highlight {
+    background: rgba(255,255,255,.22);
+    font-weight: 600;
+  }
+
+  /* ── NAV ── */
+  .toc {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+  }
+  .toc-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .toc-title {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: .75rem;
+  }
+  .toc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem .8rem;
+    list-style: none;
+  }
+  .toc-list a {
+    color: var(--teal);
+    text-decoration: none;
+    font-size: .9rem;
+    padding: .2em .6em;
+    border-radius: 4px;
+    transition: background .15s;
+  }
+  .toc-list a:hover { background: var(--teal-light); }
+
+  /* ── LAYOUT ── */
+  .content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 4rem; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: .75rem;
+    border-bottom: 3px solid var(--teal-mid);
+  }
+  .section-num {
+    background: var(--teal);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--teal-dark);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--brown);
+    margin: 2rem 0 .75rem;
+    font-weight: 700;
+  }
+
+  p { margin-bottom: 1rem; color: var(--gray); }
+
+  ul.bullets { list-style: none; padding: 0; margin-bottom: 1rem; }
+  ul.bullets li {
+    padding: .3em 0 .3em 1.5em;
+    position: relative;
+    color: var(--gray);
+  }
+  ul.bullets li::before {
+    content: '•';
+    color: var(--teal);
+    font-size: 1.2em;
+    position: absolute;
+    left: 0;
+    top: .25em;
+  }
+
+  /* ── OPTION TABS ── */
+  .option-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .option-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .option-card:hover {
+    box-shadow: 0 6px 24px rgba(27,107,90,.12);
+    transform: translateY(-2px);
+  }
+  .option-card-header {
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .option-card-header.teal { background: var(--teal); color: white; }
+  .option-card-header.brown { background: var(--brown); color: white; }
+  .option-icon { font-size: 1.8rem; }
+  .option-card-header h3 {
+    color: white;
+    margin: 0;
+    font-size: 1.1rem;
+    font-family: 'Playfair Display', serif;
+  }
+  .option-card-body { padding: 1rem 1.25rem; background: white; }
+  .option-card-body p { font-size: .9rem; margin-bottom: 0; }
+
+  /* ── INFO BOXES ── */
+  .info-box {
+    border-left: 4px solid var(--teal);
+    background: var(--teal-light);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.25rem 0;
+  }
+  .info-box.amber {
+    border-left-color: var(--amber);
+    background: var(--amber-light);
+  }
+  .info-box.warning {
+    border-left-color: #e67e22;
+    background: #fff8f0;
+  }
+  .info-box-title {
+    font-weight: 700;
+    font-size: .95rem;
+    margin-bottom: .4rem;
+    color: var(--teal);
+  }
+  .info-box.amber .info-box-title { color: var(--amber); }
+  .info-box.warning .info-box-title { color: #c0392b; }
+  .info-box p { font-size: .92rem; margin-bottom: 0; }
+
+  /* ── VIDEO CARDS ── */
+  .video-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin: 1rem 0;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .video-icon { font-size: 2rem; flex-shrink: 0; margin-top: .1rem; }
+  .video-info h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--teal-dark);
+    margin-bottom: .4rem;
+  }
+  .video-info p { font-size: .88rem; margin-bottom: .3rem; }
+  .video-info a {
+    color: var(--teal);
+    font-size: .88rem;
+    word-break: break-all;
+  }
+  .video-info a:hover { text-decoration: underline; }
+  .video-part { display: block; margin-top: .2rem; }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  thead tr { background: var(--teal); color: white; }
+  thead.amber-head tr { background: var(--amber); }
+  thead.brown-head tr { background: var(--brown); }
+  th { padding: .7rem 1rem; text-align: left; font-family: 'Source Serif 4', serif; font-weight: 600; }
+  td { padding: .65rem 1rem; color: var(--gray); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--teal-light); }
+  tbody.amber-body tr:nth-child(even) { background: var(--amber-light); }
+  tbody tr:hover { background: rgba(27,107,90,.06); }
+
+  .badge {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-size: .8rem;
+    padding: .15em .6em;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-right: .3em;
+  }
+  .badge.amber { background: var(--amber); }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 2rem; margin: 1rem 0 1.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: .55rem;
+    top: .4rem;
+    bottom: .4rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--teal), var(--teal-mid));
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.25rem;
+    padding-left: 1rem;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -1.45rem;
+    top: .4rem;
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--teal-mid);
+  }
+  .tl-time {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: .15rem;
+  }
+  .tl-phase {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: .25rem;
+  }
+  .tl-desc { font-size: .9rem; color: var(--gray); }
+
+  /* ── DIMENSION GRID ── */
+  .dim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    margin: 1rem 0;
+  }
+  .dim-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    border-top: 3px solid var(--amber);
+    transition: box-shadow .15s;
+  }
+  .dim-card:hover { box-shadow: 0 3px 12px rgba(122,79,0,.1); }
+  .dim-card-num {
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--amber);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: .3rem;
+  }
+  .dim-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: .92rem;
+    color: var(--ink);
+    font-weight: 700;
+    margin-bottom: .3rem;
+  }
+  .dim-card-app { font-size: .82rem; color: var(--gray); line-height: 1.5; }
+
+  /* ── COMPARISON GRID ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 1rem 0;
+  }
+  .compare-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    padding: .5rem 1rem;
+    border-radius: 6px 6px 0 0;
+    margin: 0;
+  }
+  .compare-col.opt-a h4 { background: var(--teal); color: white; }
+  .compare-col.opt-b h4 { background: var(--brown); color: white; }
+  .compare-col ul { border: 1px solid var(--border); border-top: none; border-radius: 0 0 6px 6px; background: white; padding: .5rem 1rem; }
+
+  /* ── EVAL GRID ── */
+  .eval-grid { display: grid; grid-template-columns: 1fr; gap: .6rem; margin: 1rem 0; }
+  .eval-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .eval-criterion {
+    font-weight: 700;
+    color: var(--teal);
+    font-size: .9rem;
+    min-width: 220px;
+    flex-shrink: 0;
+  }
+  .eval-indicator { font-size: .88rem; color: var(--gray); }
+
+  /* ── RESOURCES ── */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .resource-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+  }
+  .resource-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: .95rem;
+    color: var(--teal-dark);
+    margin-bottom: .5rem;
+    font-weight: 700;
+  }
+  .resource-card a, .resource-card p { font-size: .88rem; }
+  .resource-card a { color: var(--teal); text-decoration: none; display: block; margin-bottom: .2rem; }
+  .resource-card a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--teal-dark);
+    color: rgba(255,255,255,.7);
+    text-align: center;
+    padding: 2.5rem 1rem;
+    font-size: .88rem;
+    font-style: italic;
+  }
+  footer span { color: var(--teal-mid); }
+
+  /* ── PRINT ── */
+  @media print {
+    .site-header, .toc { display: none; }
+    .hero { background: var(--teal-dark) !important; -webkit-print-color-adjust: exact; }
+    .section { page-break-inside: avoid; }
+    body { font-size: 12pt; }
+  }
+
+  @media (max-width: 640px) {
+    .option-tabs, .dim-grid, .compare-grid { grid-template-columns: 1fr; }
+    .eval-card { flex-direction: column; }
+    .eval-criterion { min-width: unset; }
+    .hero h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY HEADER -->
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <span class="header-leaf">🌿</span>
+    <span class="header-title">Artisanat d'écorce de bouleau — Guide pédagogique</span>
+    <span class="header-badge">BÉPEP · 1 heure</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" role="img" aria-label="En-tête décoratif">
+  <span class="hero-leaf" aria-hidden="true">🌿</span>
+  <h1>Artisanat d'écorce de bouleau</h1>
+  <p class="hero-sub">Guide pédagogique — Baccalauréat en enseignement préscolaire et primaire</p>
+  <div class="hero-tags">
+    <span class="hero-tag highlight">Option A : Canot d'écorce</span>
+    <span class="hero-tag highlight">Option B : Panier d'écorce</span>
+    <span class="hero-tag">Atelier · 1 heure</span>
+    <span class="hero-tag">CCQ</span>
+    <span class="hero-tag">Compétence 15 · CEPN 2020</span>
+    <span class="hero-tag">Approche culturellement sécurisante</span>
+  </div>
+</div>
+
+<!-- TABLE DES MATIÈRES -->
+<nav class="toc" aria-label="Table des matières">
+  <div class="toc-inner">
+    <div class="toc-title">Table des matières</div>
+    <ol class="toc-list">
+      <li><a href="#s1">1. Ancrage curriculaire</a></li>
+      <li><a href="#s2">2. Option A — Canot</a></li>
+      <li><a href="#s3">3. Option B — Panier</a></li>
+      <li><a href="#s4">4. Retour réflexif</a></li>
+      <li><a href="#s5">5. Ressources</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SECTION 1 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num" aria-hidden="true">1</div>
+      <h2>Ancrage curriculaire et compétences professionnelles</h2>
+    </div>
+
+    <p>Les deux activités proposées dans ce guide s'inscrivent dans le même cadre de référence. Elles mobilisent les mêmes compétences professionnelles et le même programme scolaire, et peuvent être proposées au choix des étudiantes selon le contexte.</p>
+
+    <!-- 1.1 MEQ -->
+    <h3>1.1 Référentiel de compétences professionnelles (MEQ, 2020)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:70px">CP</th><th>Intitulé et lien avec l'activité</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge">CP1</span></td><td>Agir en tant que médiateur ou médiatrice d'éléments de culture — Mobilise des savoirs artisanaux autochtones comme objets culturels à transmettre.</td></tr>
+          <tr><td><span class="badge">CP3</span></td><td>Planifier les situations d'enseignement et d'apprentissage — Réflexion sur l'adaptation de l'activité pour les élèves du préscolaire/primaire.</td></tr>
+          <tr><td><span class="badge">CP4</span></td><td>Mettre en œuvre les situations d'enseignement et d'apprentissage — Vivre soi-même la situation permet de mieux anticiper les défis des élèves.</td></tr>
+          <tr><td><span class="badge">CP8</span></td><td>Soutenir le plaisir d'apprendre — Illustre concrètement comment une activité manuelle signifiante engage la motivation.</td></tr>
+          <tr><td><span class="badge">CP11</span></td><td>S'engager dans un développement professionnel continu — Explorer les savoirs autochtones nourrit une posture réflexive et un développement continu.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 1.2 COMPÉTENCE 15 -->
+    <h3>1.2 Compétence 15 — Valoriser et promouvoir les savoirs, la vision du monde, la culture et l'histoire des Autochtones<br><small style="font-size:.8em;font-weight:400;color:var(--gray)">(CEPN, Institut Tshakapesh et CDFM Huron-Wendat, 2020)</small></h3>
+
+    <div class="info-box amber">
+      <div class="info-box-title">📌 Note importante sur la Compétence 15</div>
+      <p>La Compétence 15 a été développée en 2020 par le Conseil en Éducation des Premières Nations (CEPN), l'Institut Tshakapesh et le Centre de développement de la formation et de la main-d'œuvre huron-wendat. Elle a reçu l'adhésion unanime de la Table nationale sur la réussite éducative des élèves autochtones. Bien qu'elle n'ait pas été formellement intégrée au référentiel officiel du MEQ, elle constitue un complément essentiel pour tout enseignement qui aborde les réalités des Premiers Peuples.</p>
+    </div>
+
+    <p>Les dix dimensions de la Compétence 15 guident la mise en œuvre des deux activités proposées dans ce guide. Pour chacune, un lien concret avec l'atelier est indiqué.</p>
+
+    <div class="dim-grid">
+      <div class="dim-card">
+        <div class="dim-card-num">Dimension 1</div>
+        <div class="dim-card-title">Création d'un environnement d'apprentissage respectueux et accueillant</div>
+        <div class="dim-card-app">Aménagement de l'espace, ton bienveillant, reconnaissance du territoire en ouverture d'atelier.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-card-num">Dimension 2</div>
+        <div class="dim-card-title">Engagement dans un processus de sécurisation culturelle</div>
+        <div class="dim-card-app">Présenter l'activité comme initiation respectueuse, inviter un aîné si possible, éviter l'appropriation.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-card-num">Dimension 3</div>
+        <div class="dim-card-title">Valorisation de la culture, de la langue, du territoire et des savoirs autochtones</div>
+        <div class="dim-card-app">Nommer les nations concernées, utiliser les termes autochtones (ex. watap, wiigiwaam jiimaan), situer géographiquement.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-card-num">Dimension 4</div>
+        <div class="dim-card-title">Alignement pédagogique adapté au mode d'apprentissage autochtone</div>
+        <div class="dim-card-app">Apprentissage par observation (vidéo d'Archie W.), par le faire, et par la transmission orale.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-card-num">Dimension 5</div>
+        <div class="dim-card-title">Engagement actif dans des relations professionnelles respectueuses avec les membres des Premiers Peuples</div>
+        <div class="dim-card-app">Encourager les étudiantes à établir des liens avec des artisans ou organismes autochtones locaux.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-card-num">Dimension 6</div>
+        <div class="dim-card-title">Intégration des modes d'apprentissage culturellement signifiants</div>
+        <div class="dim-card-app">L'activité manuelle collective, la transmission de geste à geste, le rapport au territoire et aux matériaux.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-card-num">Dimension 7</div>
+        <div class="dim-card-title">Reconnaissance de la contribution de la famille et de la communauté dans l'apprentissage</div>
+        <div class="dim-card-app">Évoquer le rôle des aînés dans la transmission de ces savoirs artisanaux; privilégier l'invitation d'un artisan.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-card-num">Dimension 8</div>
+        <div class="dim-card-title">Création de liens avec les différents acteurs de la communauté et du milieu</div>
+        <div class="dim-card-app">Référer aux ressources locales : RCAAQ, centres d'amitié autochtones, organismes scolaires autochtones.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-card-num">Dimension 9</div>
+        <div class="dim-card-title">Sélection de contenus authentiques portant sur la culture et l'histoire autochtones</div>
+        <div class="dim-card-app">Les vidéos d'Archie W. sont des contenus créés par un artisan autochtone lui-même; privilégier ces sources.</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-card-num">Dimension 10</div>
+        <div class="dim-card-title">Engagement dans un processus d'apprentissage continu</div>
+        <div class="dim-card-app">Le journal de bord post-atelier invite les étudiantes à poursuivre leur réflexion et à s'engager durablement.</div>
+      </div>
+    </div>
+
+    <!-- 1.3 CCQ -->
+    <h3>1.3 Lien avec le programme de Culture et citoyenneté au Québec (CCQ)</h3>
+    <ul class="bullets">
+      <li><strong>Axe culture et identité :</strong> les cultures autochtones comme composantes fondatrices de l'identité québécoise</li>
+      <li><strong>Axe vie en société :</strong> respect de la diversité, relations entre les peuples, mémoire collective</li>
+      <li><strong>Axe vivre-ensemble :</strong> pratiques traditionnelles illustrant les valeurs de partage, relation au territoire, transmission intergénérationnelle</li>
+    </ul>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SECTION 2 — OPTION A : CANOT -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num" aria-hidden="true">2</div>
+      <h2>Option A — Canot d'écorce miniature</h2>
+    </div>
+
+    <h3>2.1 Vidéo de référence</h3>
+    <div class="video-card">
+      <div class="video-icon" aria-hidden="true">📹</div>
+      <div class="video-info">
+        <h4>Mini Birch Bark Canoe Making — Archie W. (YouTube, 2020)</h4>
+        <p>Partie 1 (23 min) : gabarit, découpe de l'écorce, pliage, formation de la coque</p>
+        <a href="https://www.youtube.com/watch?v=T2U5x9mXWSw" target="_blank" rel="noopener" class="video-part">▶ Partie 1 — youtube.com/watch?v=T2U5x9mXWSw</a>
+        <p>Partie 2 : couture, cadre (plat-bord), calfatage, finition</p>
+        <a href="https://youtu.be/3MYOO7P-TK0" target="_blank" rel="noopener" class="video-part">▶ Partie 2 — youtu.be/3MYOO7P-TK0</a>
+        <p style="margin-top:.5rem;font-style:italic;font-size:.85rem">Visionner la Partie 1 avant l'atelier. La Partie 2 est disponible en référence pendant l'atelier.</p>
+      </div>
+    </div>
+
+    <h3>2.2 Matériaux (trousse individuelle, à préparer à l'avance)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Matériau</th><th>Quantité</th><th>Substitut accessible</th></tr></thead>
+        <tbody>
+          <tr><td>Écorce de bouleau (pré-découpée au gabarit double-courbe)</td><td>1 pièce</td><td>Papier brun épais ou cuir synthétique beige</td></tr>
+          <tr><td>Raphia naturel (lanières de 60 cm)</td><td>6–8 lanières</td><td>Fil de lin ciré ou jute fine</td></tr>
+          <tr><td>Baguettes de bois légères (35 cm × 5 mm)</td><td>2 pièces</td><td>Baguettes artisanales de bambou</td></tr>
+          <tr><td>Colle chaude (pistolet partagé par îlot)</td><td>–</td><td>Résine naturelle si disponible</td></tr>
+          <tr><td>Gabarit papier cartonné</td><td>1 feuille</td><td>–</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.3 Déroulement (1 heure)</h3>
+    <div class="timeline" role="list">
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">0 – 10 min</div>
+        <div class="tl-phase">Mise en contexte</div>
+        <div class="tl-desc">Nations autochtones du Québec et tradition du canot. Visionner les 3 premières minutes de la vidéo Partie 1. Reconnaissance du territoire.</div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">10 – 20 min</div>
+        <div class="tl-phase">Découverte des matériaux</div>
+        <div class="tl-desc">Distribution des trousses. Présentation des matériaux et de leur équivalent traditionnel. Explication du gabarit (forme double-courbe).</div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">20 – 35 min</div>
+        <div class="tl-phase">Pliage de la coque</div>
+        <div class="tl-desc">Humidification de l'écorce. Pliage des extrémités vers le haut (proue et poupe). Maintenir avec des pinces. Réf. vidéo : Partie 1, ~8–15 min.</div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">35 – 50 min</div>
+        <div class="tl-phase">Couture et cadre</div>
+        <div class="tl-desc">Perçage et couture au raphia. Fixation des baguettes comme plat-bord. Application de colle chaude sur les jointures. Réf. vidéo : Partie 2.</div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">50 – 58 min</div>
+        <div class="tl-phase">Retour réflexif</div>
+        <div class="tl-desc">Comment adapter pour des élèves? Liens CCQ et arts plastiques. Comment aborder les savoirs autochtones respectueusement? (Compétence 15)</div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">58 – 60 min</div>
+        <div class="tl-phase">Clôture</div>
+        <div class="tl-desc">Mot sur la réconciliation. Présentation du journal de bord à compléter dans les 48 h.</div>
+      </div>
+    </div>
+
+    <div class="info-box warning">
+      <div class="info-box-title">⏱️ Gestion du temps</div>
+      <p>Si le groupe prend du retard, la couture peut être simplifiée : quelques points aux extrémités suffisent pour donner la forme. L'important est que chaque étudiante reparte avec une coque formée, même incomplète.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SECTION 3 — OPTION B : PANIER -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num" aria-hidden="true">3</div>
+      <h2>Option B — Panier d'écorce de bouleau</h2>
+    </div>
+
+    <p>Le panier d'écorce est une alternative intéressante au canot : il est légèrement plus simple à former, demande moins de pliage technique, et offre plus de liberté créative pour la décoration. Il est particulièrement adapté aux groupes moins à l'aise avec les outils de coupe.</p>
+
+    <h3>3.1 Vidéo de référence</h3>
+    <div class="video-card">
+      <div class="video-icon" aria-hidden="true">📹</div>
+      <div class="video-info">
+        <h4>Birch Bark Basket Making — Archie W. (YouTube, 2020)</h4>
+        <p>Partie 1 : découpe, mise en forme, pliage du fond et des côtés du panier</p>
+        <a href="https://www.youtube.com/watch?v=HLfRpIzY3J0" target="_blank" rel="noopener" class="video-part">▶ Partie 1 — youtube.com/watch?v=HLfRpIzY3J0</a>
+        <p>Partie 2 : couture du rebord, finition, décoration</p>
+        <a href="https://youtu.be/BeTHzWcmnEY" target="_blank" rel="noopener" class="video-part">▶ Partie 2 — youtu.be/BeTHzWcmnEY</a>
+        <p style="margin-top:.5rem;font-style:italic;font-size:.85rem">Même artisan qu'pour le canot (Archie W.) — source autochtone, respectueuse et accessible.</p>
+      </div>
+    </div>
+
+    <h3>3.2 Comparaison avec le canot</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Critère</th><th>Option A — Canot</th><th>Option B — Panier</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Complexité technique</strong></td><td>Modérée (gabarit précis, pliage en 3D)</td><td>Légère à modérée (pliage plus intuitif)</td></tr>
+          <tr><td><strong>Outils de coupe</strong></td><td>Nécessaires pour les entailles</td><td>Réduction possible si pré-découpé</td></tr>
+          <tr><td><strong>Durée de fabrication</strong></td><td>Serrée en 1 heure</td><td>Confortable en 1 heure</td></tr>
+          <tr><td><strong>Lien culturel</strong></td><td>Symbole central des nations algonquiennes</td><td>Objet quotidien, présent dans presque toutes les nations</td></tr>
+          <tr><td><strong>Usage en classe primaire</strong></td><td>Projet STEM + arts + géographie</td><td>Projet arts + mathématiques (géométrie, symétrie)</td></tr>
+          <tr><td><strong>Décoration possible</strong></td><td>Limitée (espace restreint)</td><td>Généreuse (grande surface plane)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.3 Matériaux (trousse individuelle, à préparer à l'avance)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Matériau</th><th>Quantité</th><th>Substitut accessible</th></tr></thead>
+        <tbody>
+          <tr><td>Écorce de bouleau (rectangle ~25×25 cm, pré-découpée)</td><td>1 pièce</td><td>Papier brun épais rigide ou carton chamois</td></tr>
+          <tr><td>Raphia naturel (lanières de 80 cm)</td><td>8–10 lanières</td><td>Fil de lin ciré, jute fine</td></tr>
+          <tr><td>Baguette de bois (rebord, ~80 cm en tout)</td><td>2 × 40 cm</td><td>Rotin fin ou osier séché</td></tr>
+          <tr><td>Colle chaude (pistolet partagé)</td><td>–</td><td>Résine naturelle</td></tr>
+          <tr><td>Pince à bec fin</td><td>1 par étudiante</td><td>–</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.4 Déroulement (1 heure)</h3>
+    <div class="timeline" role="list">
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">0 – 10 min</div>
+        <div class="tl-phase">Mise en contexte</div>
+        <div class="tl-desc">Le panier d'écorce dans les cultures autochtones : usage quotidien, cueillette, transport. Visionner les 3 premières minutes de la vidéo. Reconnaissance du territoire.</div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">10 – 20 min</div>
+        <div class="tl-phase">Découverte des matériaux</div>
+        <div class="tl-desc">Distribution des trousses. Présentation des matériaux. Explication de la forme de base (carré → cube arrondi).</div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">20 – 38 min</div>
+        <div class="tl-phase">Mise en forme du fond et des côtés</div>
+        <div class="tl-desc">Humidifier l'écorce. Marquer les plis du fond (carré central). Replier les quatre côtés vers le haut et maintenir avec des pinces. Former les coins en V et agencer. Réf. vidéo : Partie 1.</div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">38 – 52 min</div>
+        <div class="tl-phase">Couture du rebord</div>
+        <div class="tl-desc">Percer les trous sur le pourtour. Coudre le rebord en bois au raphia pour stabiliser la forme. Appliquer colle chaude aux angles. Réf. vidéo : Partie 2.</div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">52 – 58 min</div>
+        <div class="tl-phase">Retour réflexif</div>
+        <div class="tl-desc">Liens CCQ, arts, géométrie. Comment adapter pour le préscolaire? Comment aborder ces savoirs respectueusement? (Compétence 15)</div>
+      </div>
+      <div class="tl-item" role="listitem">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-time">58 – 60 min</div>
+        <div class="tl-phase">Clôture</div>
+        <div class="tl-desc">Mot sur la réconciliation. Présentation du journal de bord.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SECTION 4 — RETOUR RÉFLEXIF -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num" aria-hidden="true">4</div>
+      <h2>Retour réflexif et journal de bord</h2>
+    </div>
+
+    <p>Identiques pour les deux options, ces outils de réflexion sont à compléter dans les 48 heures suivant l'atelier.</p>
+
+    <h3>4.1 Questions de réflexion</h3>
+    <ul class="bullets">
+      <li>Qu'est-ce que cette activité m'a appris sur les savoirs autochtones que je n'aurais pas appris autrement?</li>
+      <li>Quels défis ai-je rencontrés? Que ressent un élève face à une activité manuelle nouvelle?</li>
+      <li>Comment pourrais-je adapter cette activité pour un groupe d'élèves du préscolaire ou du 1er cycle?</li>
+      <li>Parmi les 10 dimensions de la Compétence 15, lesquelles ai-je davantage mobilisées? Lesquelles restent à développer dans ma pratique?</li>
+      <li>Quel lien puis-je faire avec le programme CCQ dans ma planification?</li>
+    </ul>
+
+    <h3>4.2 Critères d'évaluation formative</h3>
+    <div class="eval-grid">
+      <div class="eval-card">
+        <div class="eval-criterion">Engagement culturel<br><small>CP1 / C15</small></div>
+        <div class="eval-indicator">Attitude respectueuse; fait des liens avec les cultures autochtones du Québec; nomme la nation concernée.</div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-criterion">Pensée pédagogique<br><small>CP3</small></div>
+        <div class="eval-indicator">Propose des adaptations concrètes et réalistes pour des élèves du préscolaire ou du primaire.</div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-criterion">Réflexivité<br><small>CP11 / C15 dim. 10</small></div>
+        <div class="eval-indicator">Journal de bord nuancé qui interroge sa propre pratique et son développement continu.</div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-criterion">Lien CCQ</div>
+        <div class="eval-indicator">Nomme au moins un axe du programme CCQ pertinent pour l'activité choisie.</div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-criterion">Sécurisation culturelle<br><small>C15 dim. 2</small></div>
+        <div class="eval-indicator">Identifie des précautions éthiques concrètes pour enseigner ces contenus avec respect.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SECTION 5 — RESSOURCES -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num" aria-hidden="true">5</div>
+      <h2>Ressources</h2>
+    </div>
+
+    <div class="resource-grid">
+      <div class="resource-card">
+        <h4>📄 Référentiels officiels</h4>
+        <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/education/publications-adm/devenir-enseignant/referentiel_competences_professionnelles_profession_enseignante.pdf" target="_blank" rel="noopener">Référentiel de compétences professionnelles — Profession enseignante (MEQ, 2020)</a>
+        <a href="https://cepn-fnec.ca/competence-15/" target="_blank" rel="noopener">Compétence 15 — Document complet (CEPN, 2020)</a>
+        <a href="https://education.gouv.qc.ca" target="_blank" rel="noopener">Programme CCQ — education.gouv.qc.ca</a>
+      </div>
+      <div class="resource-card">
+        <h4>📹 Vidéos de l'atelier — Archie W.</h4>
+        <a href="https://www.youtube.com/watch?v=T2U5x9mXWSw" target="_blank" rel="noopener">Canot d'écorce — Partie 1</a>
+        <a href="https://youtu.be/3MYOO7P-TK0" target="_blank" rel="noopener">Canot d'écorce — Partie 2</a>
+        <a href="https://www.youtube.com/watch?v=HLfRpIzY3J0" target="_blank" rel="noopener">Panier d'écorce — Partie 1</a>
+        <a href="https://youtu.be/BeTHzWcmnEY" target="_blank" rel="noopener">Panier d'écorce — Partie 2</a>
+      </div>
+      <div class="resource-card">
+        <h4>🏛️ Organisations ressources</h4>
+        <a href="https://cepn-fnec.ca" target="_blank" rel="noopener">Conseil en Éducation des Premières Nations (CEPN)</a>
+        <a href="https://tshakapesh.ca" target="_blank" rel="noopener">Institut Tshakapesh</a>
+        <a href="https://rcaaq.info" target="_blank" rel="noopener">RCAAQ — Centres d'amitié autochtones du Québec</a>
+        <a href="https://premieresenclasse.ca" target="_blank" rel="noopener">Premières en classe</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p><span>Ce guide est conçu dans un esprit de respect envers les Premiers Peuples du Québec.</span></p>
+  <p>Il vise à soutenir une démarche de réconciliation dans les pratiques d'enseignement.</p>
+</footer>
+
+</body>
+</html>
